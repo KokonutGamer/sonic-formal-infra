@@ -21,9 +21,9 @@ model currently only handles IPv6; IPv4, interoperability between IS-IS levels
 and OSPF areas, SR/SRv6, and MT routing are out of scope.
 """
 
-from bgp_ls.linkstate_mgmt.linkstate_data import *
+from linkstate_data import *
 from dataclasses import dataclass, field
-from modeling_primitives import (
+from mbt.modeling_primitives import (
     clamp_u32,
     no_dup,
     opaque_addr_t,

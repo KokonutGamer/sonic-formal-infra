@@ -4,10 +4,10 @@ The entry point for test generation is
 `api_bgp_ls_linkstate_update_with_precondition`.
 """
 
-from modeling_primitives import opaque_addr_t, uint8_t, uint32_t
-from bgp_ls.linkstate_mgmt.linkstate_data import *
-from bgp_ls.linkstate_mgmt.api_bgp_ls_linkstate_update import BgpLsLinkState
-from bgp_ls.linkstate_mgmt.igp_primitives import sys_id_t
+from mbt.modeling_primitives import opaque_addr_t, uint8_t, uint32_t
+from linkstate_data import *
+from api_bgp_ls_linkstate_update import BgpLsLinkState
+from igp_primitives import sys_id_t
 
 
 def _correct_edge_params(

@@ -1,7 +1,7 @@
-from bgp_ls.linkstate_mgmt.igp_primitives import sys_id_t, to_sys_id
+from igp_primitives import sys_id_t, to_sys_id
 from dataclasses import dataclass
 from enum import IntEnum
-from modeling_primitives import (
+from mbt.modeling_primitives import (
     clamp_u32,
     opaque_addr_t,
     opaque_prefix_t,
