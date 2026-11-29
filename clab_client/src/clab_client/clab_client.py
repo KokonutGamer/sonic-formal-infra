@@ -239,3 +239,34 @@ class ClabClient:
 
         # returns a string of the response
         return res.json()["message"]
+
+    def exec_command(
+        self,
+        lab_name: str,
+        command: str,
+        query_params: LabQueryParameters | None = None,
+    ):
+        """
+        Request Body
+        ------------
+        command : str
+
+        Path Parameters
+        ---------------
+        lab_name : str
+
+        Query Parameters
+        ----------------
+        query_params : LabQueryParameters
+        """
+
+        res = self.session.post(
+            f"http://{SERVER}:{PORT}/api/v1/labs/{lab_name}/exec",
+            params=query_params.to_dict() if query_params else None,
+            json={"command": command},
+        )
+
+        if res.status_code != 200:
+            raise AssertionError  # TODO error handling
+
+        return res.json()

@@ -51,7 +51,7 @@ def val_to_str(val) -> str:
         case bool():
             return str(val).lower()
         case list():
-            return ", ".join(val)
+            return ",".join(val)
         case _:
             return str(val)
 

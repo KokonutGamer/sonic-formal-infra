@@ -23,10 +23,11 @@ API_INITIAL_RETRY = 3
 
 
 class ClabAPIServer:
-    def __init__(self, log_dir: Path):
+    def __init__(self, log_dir: Path, keep_alive: bool = True):
         self.log_dir = log_dir
         self.timestamp = datetime.now(UTC).strftime("%Y-%m-%d-%H-%M-%S")
         self.log_file_name = f"clab-api-server_{self.timestamp}.log"
+        self.keep_alive = keep_alive
 
         if (
             not self._check_containerlab_installed()
@@ -59,7 +60,7 @@ class ClabAPIServer:
         """
         Context manager paradigm for terminating the API server.
         """
-        if self._check_server_already_running():
+        if not self.keep_alive and self._check_server_already_running():
             self._stop_api_server()
 
         if self.log_file_ostream and not self.log_file_ostream.closed:
